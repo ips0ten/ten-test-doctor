@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ten-test-doctor"
+version = "0.1.0a5"
+description = "Validate expected test identities and fresh pytest reports"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["defusedxml==0.7.1"]
+
+[project.optional-dependencies]
+runner = ["pytest==9.0.2"]
+
+[project.scripts]
+ten-test-doctor = "ten_test_doctor.gate:main"
+ten-test-doctor-run = "ten_test_doctor.run_gate:main"
+
+[project.urls]
+Repository = "https://github.com/ips0ten/ten-test-doctor"
+
+[tool.setuptools]
+packages = ["ten_test_doctor"]

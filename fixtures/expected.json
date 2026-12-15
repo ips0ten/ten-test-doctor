@@ -1,0 +1,6 @@
+[
+  ["fixtures.test_sample", "test_alpha"],
+  ["fixtures.test_sample", "test_beta"],
+  ["fixtures.test_sample", "test_gamma"],
+  ["fixtures.test_sample", "test_delta"]
+]
