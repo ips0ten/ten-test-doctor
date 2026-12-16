@@ -15,7 +15,7 @@ python -B -m unittest discover -s tests -v
 
 ## Install the review package
 
-This is a local alpha package (`0.1.0a5`), not published to PyPI or GitHub. Install from the reviewed source checkout:
+This alpha source (`0.1.0a5`) is available in [pull request #1](https://github.com/ips0ten/ten-test-doctor/pull/1). No GitHub Release or PyPI package has been published. Install from the reviewed source checkout:
 
 ```sh
 python -m pip install .
@@ -35,7 +35,7 @@ python scripts/smoke_wire_wheel.py dist
 
 Both CLI entry points emit UTF-8 JSON even if `PYTHONIOENCODING` selects another encoding. The wire-format smoke test checks successful and missing-test results under UTF-8, UTF-16LE and CP500.
 
-For a disconnected review environment with preinstalled dependencies, add `--offline-deps` to the smoke command. This tests the installed package and entry points but not clean dependency installation. The CI draft specifies full installation in a fresh venv.
+For a disconnected review environment with preinstalled dependencies, add `--offline-deps` to the smoke command. This tests the installed package and entry points but not clean dependency installation. GitHub Actions runs the wheel and wire smoke tests with dependency installation.
 
 ## Audit existing JUnit XML reports
 
@@ -73,7 +73,8 @@ Exit codes: `0` match and successful execution, `1` mismatch, failed test or tim
 - A non-strict XPASS (an expected failure that unexpectedly passes) is represented as an ordinary passing testcase by pytest XML. To reject XPASS for markers that inherit the policy, pass `-o xfail_strict=true` to pytest (or configure that setting in the project). An explicit `@pytest.mark.xfail(strict=False)` overrides the project policy; review those markers separately. The gate cannot infer non-strict XPASS from XML alone.
 - This tool does **not** attest the test source, protect against forged XML, or guarantee that a manifest is complete. A stale XML file supplied directly to `gate.py` cannot be distinguished from a fresh one. Prefer `run_gate.py` for fresh-report checks.
 - Supports a narrow subset of pytest JUnit XML with `testsuite` or `testsuites` roots, a maximum of 64 reports and 2 MiB per input file. DTDs and external entities are rejected. Other reporters may emit unsupported metadata.
-- No Windows/macOS, distributed pytest-xdist, malicious process, high-load timing, or long-run performance verification completed. CI has not been run on GitHub.
+- [GitHub Actions run 49528408559](https://github.com/ips0ten/ten-test-doctor/actions/runs/49528408559) tested commit `bae6014`: all four Ubuntu and macOS jobs passed unit, wheel, and wire checks on Python 3.11 and 3.13. Both Windows jobs failed during the unit suite and skipped wheel and wire checks. This result applies to that commit only.
+- Distributed pytest-xdist, malicious process, high-load timing, and long-run performance have not been verified.
 - The code is AI-assisted and currently awaits independent copyright/security review and any required Ten dot approval. Apache or other third-party source code was not intentionally copied into this candidate.
 
 ## License
