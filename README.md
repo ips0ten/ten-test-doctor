@@ -1,3 +1,93 @@
 # Ten Test Doctor
 
-Repository initialized for the Ten Test Doctor alpha candidate. Implementation will be proposed through a separate branch and pull request. AI-assisted project; no production release or CI approval is implied.
+Experimental, AI-assisted CI validation toolkit from Ten. **Review candidate, not a production release.**
+
+Ten Test Doctor checks whether a collection of JUnit XML test results matches an independently maintained manifest of required test identities. It rejects missing, unexpected, repeated, failed, errored, or skipped cases. The optional runner executes pytest once, checks its actual process exit code, and audits a fresh report generated in a temporary directory.
+
+## Requirements
+
+Python 3.11+ (verified on Linux with Python 3.13.5). Runtime dependency: `defusedxml==0.7.1`. To use the runner, install pytest (`pytest==9.0.2` used in development).
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -B -m unittest discover -s tests -v
+```
+
+## Install the review package
+
+This alpha source (`0.1.0a5`) is available in [pull request #1](https://github.com/ips0ten/ten-test-doctor/pull/1). No GitHub Release or PyPI package has been published. Install from the reviewed source checkout:
+
+```sh
+python -m pip install .
+ten-test-doctor --help
+```
+
+For the optional pytest runner, use `python -m pip install ".[runner]"` and `ten-test-doctor-run --help`. Both installed commands accept the same arguments as the source-checkout commands below. No generic `gate` module is installed into the environment.
+
+Build a wheel and smoke-test it outside the source checkout:
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m pip wheel --no-deps --wheel-dir dist .
+python scripts/smoke_wheel.py dist
+python scripts/smoke_wire_wheel.py dist
+```
+
+Both CLI entry points emit UTF-8 JSON even if `PYTHONIOENCODING` selects another encoding. The wire-format smoke test checks successful and missing-test results under UTF-8, UTF-16LE and CP500.
+
+For a disconnected review environment with preinstalled dependencies, add `--offline-deps` to the smoke command. This tests the installed package and entry points but not clean dependency installation. GitHub Actions runs the wheel and wire smoke tests with dependency installation.
+
+## Audit existing JUnit XML reports
+
+In the default `pair` mode, `manifest.json` is a JSON list of unique `[classname, name]` pairs:
+
+```json
+[["test_sample", "test_a"]]
+```
+
+```sh
+python gate.py manifest.json reports/report.xml
+```
+
+The optional `file` mode uses `[file, classname, name]` triples and requires JUnit XML `file` attributes (for pytest, configure `junit_family=xunit1`). This avoids some identity collisions that are not representable in xunit2 output. The manifest must be maintained independently of the report being evaluated. For direct Python calls, `audit(expected, paths, identity=...)` requires a nonempty `set` or `frozenset` of valid identity tuples; invalid inputs raise `ValueError`.
+
+For otherwise passing suites and their `testsuites` wrapper, optional `tests`, `failures`, `errors`, and `skipped` attributes must agree with the detailed cases. Missing attributes remain supported; contradictory or malformed counts are invalid input (exit 2). Already nonpassing suites remain rejected without enforcing count equality, since pytest can emit multiple entries for a failed test with a teardown error. A pytest testcase combining a skip with a call failure or fixture error is counted once in `reported` and lists both outcomes in `nonpassing` (exit 1, never a pass). The low-level `read_report` iterator emits an identity/outcome pair for each outcome, so use `audit` to count testcase elements. Other compound outcome combinations remain unsupported (exit 2). This is not a generic JUnit schema validator or a report-authenticity check.
+
+```sh
+python gate.py --identity file manifest-file.json reports/xunit1.xml
+```
+
+## Execute pytest and validate a fresh report
+
+```sh
+python run_gate.py --timeout 120 manifest.json -- tests/
+python run_gate.py --identity file --timeout 120 manifest-file.json -- tests/
+```
+
+Exit codes: `0` match and successful execution, `1` mismatch, failed test or timeout, `2` invalid input or execution error. `--timeout` is optional and accepts a finite positive number of seconds.
+
+## Safety and known limits
+
+- Run only **trusted** test suites: `run_gate.py` runs pytest with the provided arguments. It is not a sandbox.
+- Timeout applies to the direct pytest process, **not** its whole descendant tree. Descendants can survive or keep inherited pipes open.
+- A non-strict XPASS (an expected failure that unexpectedly passes) is represented as an ordinary passing testcase by pytest XML. To reject XPASS for markers that inherit the policy, pass `-o xfail_strict=true` to pytest (or configure that setting in the project). An explicit `@pytest.mark.xfail(strict=False)` overrides the project policy; review those markers separately. The gate cannot infer non-strict XPASS from XML alone.
+- This tool does **not** attest the test source, protect against forged XML, or guarantee that a manifest is complete. A stale XML file supplied directly to `gate.py` cannot be distinguished from a fresh one. Prefer `run_gate.py` for fresh-report checks.
+- Supports a narrow subset of pytest JUnit XML with `testsuite` or `testsuites` roots, a maximum of 64 reports and 2 MiB per input file. DTDs and external entities are rejected. Other reporters may emit unsupported metadata.
+- [GitHub Actions run 49528408559](https://github.com/ips0ten/ten-test-doctor/actions/runs/49528408559) tested commit `bae6014`: all four Ubuntu and macOS jobs passed unit, wheel, and wire checks on Python 3.11 and 3.13. Both Windows jobs failed during the unit suite and skipped wheel and wire checks. This result applies to that commit only.
+- Distributed pytest-xdist, malicious process, high-load timing, and long-run performance have not been verified.
+- The code is AI-assisted and currently awaits independent copyright/security review and any required Ten dot approval. Apache or other third-party source code was not intentionally copied into this candidate.
+
+## License
+
+MIT; see `LICENSE`. Copyright (c) 2026 Ten. Rights review is pending before an approved release.
+
+## Background / scope
+
+- https://github.com/dorny/test-reporter/issues/820
+- https://github.com/pytest-dev/pytest-xdist/issues/1417
+- https://github.com/pytest-dev/pytest-timeout/issues/189
+- https://github.com/junit-team/junit-framework/issues/5409
+
+These are motivation and adjacent examples, **not** evidence that this prototype is unique or that any upstream maintainers endorse it.
+
+Unknown XML encoding declarations are treated as invalid input (exit 2), not an unhandled parser exception. UTF-16 was verified locally. This is a parser error-handling fix, not a new XML dialect or security isolation feature.
