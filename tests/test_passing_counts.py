@@ -73,8 +73,10 @@ class PassingCountTests(unittest.TestCase):
                 expected = load_expected(ROOT / 'fixtures/expected.json')
                 self.assertTrue(audit(expected, [self.path])['ok'])
                 if family == 'xunit1':
-                    triples = {('fixtures/test_sample.py', *pair) for pair in expected}
-                    self.assertTrue(audit(triples, [self.path], identity='file')['ok'])
+                    fixture_path = os.path.join('fixtures', 'test_sample.py')
+                    triples = {(fixture_path, *pair) for pair in expected}
+                    file_audit = audit(triples, [self.path], identity='file')
+                    self.assertTrue(file_audit['ok'], file_audit)
                 tree = ET.parse(self.path)
                 tree.getroot().find('testsuite').set('tests', '5')
                 tree.write(self.path, encoding='utf-8')
