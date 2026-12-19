@@ -73,6 +73,7 @@ Exit codes: `0` match and successful execution, `1` mismatch, failed test or tim
 - A non-strict XPASS (an expected failure that unexpectedly passes) is represented as an ordinary passing testcase by pytest XML. To reject XPASS for markers that inherit the policy, pass `-o xfail_strict=true` to pytest (or configure that setting in the project). An explicit `@pytest.mark.xfail(strict=False)` overrides the project policy; review those markers separately. The gate cannot infer non-strict XPASS from XML alone.
 - This tool does **not** attest the test source, protect against forged XML, or guarantee that a manifest is complete. A stale XML file supplied directly to `gate.py` cannot be distinguished from a fresh one. Prefer `run_gate.py` for fresh-report checks.
 - Supports a narrow subset of pytest JUnit XML with `testsuite` or `testsuites` roots, a maximum of 64 reports and 2 MiB per input file. DTDs and external entities are rejected. Other reporters may emit unsupported metadata.
+- [GitHub Actions run 49817576490](https://github.com/ips0ten/ten-test-doctor/actions/runs/49817576490) passed all six jobs at commit `048eecc`: Ubuntu, macOS, and Windows on Python 3.11 and 3.13, including the unit suite, wheel build, installed-wheel smoke, and UTF-8 wire checks. The earlier run below is historical.
 - [GitHub Actions run 49528408559](https://github.com/ips0ten/ten-test-doctor/actions/runs/49528408559) tested commit `bae6014`: all four Ubuntu and macOS jobs passed unit, wheel, and wire checks on Python 3.11 and 3.13. Both Windows jobs failed during the unit suite and skipped wheel and wire checks. This result applies to that commit only.
 - Distributed pytest-xdist, malicious process, high-load timing, and long-run performance have not been verified.
 - The code is AI-assisted and currently awaits independent copyright/security review and any required Ten dot approval. Apache or other third-party source code was not intentionally copied into this candidate.
@@ -83,7 +84,7 @@ MIT; see `LICENSE`. Copyright (c) 2026 Ten. Rights review is pending before an a
 
 ## Background / scope
 
-- https://github.com/dorny/test-reporter/issues/820
+- [dorny/test-reporter #820](https://github.com/dorny/test-reporter/issues/820#issuecomment-5830724255) records a request for expected-test validation that the maintainer closed as out of scope. Test Doctor is a separate, opt-in check for trusted pytest runs with a project-owned manifest. It complements, rather than replaces, a report dashboard.
 - https://github.com/pytest-dev/pytest-xdist/issues/1417
 - https://github.com/pytest-dev/pytest-timeout/issues/189
 - https://github.com/junit-team/junit-framework/issues/5409
