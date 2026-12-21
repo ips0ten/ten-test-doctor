@@ -33,7 +33,7 @@ python scripts/smoke_wheel.py dist
 python scripts/smoke_wire_wheel.py dist
 ```
 
-Both CLI entry points emit UTF-8 JSON even if `PYTHONIOENCODING` selects another encoding. The wire-format smoke test checks successful and missing-test results under UTF-8, UTF-16LE and CP500.
+When either CLI entry point emits JSON, stdout uses UTF-8 even if `PYTHONIOENCODING` selects another encoding. The wire-format smoke test checks successful and missing-test results under UTF-8, UTF-16LE and CP500.
 
 For a disconnected review environment with preinstalled dependencies, add `--offline-deps` to the smoke command. This tests the installed package and entry points but not clean dependency installation. GitHub Actions runs the wheel and wire smoke tests with dependency installation.
 
@@ -65,6 +65,8 @@ python run_gate.py --identity file --timeout 120 manifest-file.json -- tests/
 ```
 
 Exit codes: `0` match and successful execution, `1` mismatch, failed test or timeout, `2` invalid input or execution error. `--timeout` is optional and accepts a finite positive number of seconds.
+
+The wrapper's exit status is separate from `pytest_exit_code` in the JSON result. Exit `2` can leave stdout empty and put the diagnostic on stderr. Check the wrapper status and whether stdout is present before parsing it; exit `1` can still carry a JSON result.
 
 ## Safety and known limits
 
