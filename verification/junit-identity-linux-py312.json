@@ -1,0 +1,498 @@
+{
+  "python": "3.12.16",
+  "pytest": "9.0.2",
+  "cases": [
+    {
+      "default_escape": true,
+      "mode": "pair",
+      "selection": "first",
+      "selected_ids": [
+        "test_case.py::test_param[\\x01]"
+      ],
+      "executed": [
+        "first"
+      ],
+      "manifest": [
+        [
+          "test_case",
+          "test_param[\\x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case",
+          "test_param[\\x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "audit": {
+        "expected": 1,
+        "reported": 1,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": true
+      }
+    },
+    {
+      "default_escape": true,
+      "mode": "pair",
+      "selection": "second",
+      "selected_ids": [
+        "test_case.py::test_param[#x01]"
+      ],
+      "executed": [
+        "second"
+      ],
+      "manifest": [
+        [
+          "test_case",
+          "test_param[\\x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "audit": {
+        "expected": 1,
+        "reported": 1,
+        "missing": [
+          [
+            "test_case",
+            "test_param[\\x01]"
+          ]
+        ],
+        "unexpected": [
+          [
+            "test_case",
+            "test_param[#x01]"
+          ]
+        ],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": false
+      }
+    },
+    {
+      "default_escape": true,
+      "mode": "pair",
+      "selection": "both",
+      "selected_ids": [
+        "test_case.py::test_param[\\x01]",
+        "test_case.py::test_param[#x01]"
+      ],
+      "executed": [
+        "first",
+        "second"
+      ],
+      "manifest": [
+        [
+          "test_case",
+          "test_param[\\x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case",
+          "test_param[\\x01]"
+        ],
+        [
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "audit": {
+        "expected": 1,
+        "reported": 2,
+        "missing": [],
+        "unexpected": [
+          [
+            "test_case",
+            "test_param[#x01]"
+          ]
+        ],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": false
+      }
+    },
+    {
+      "default_escape": true,
+      "mode": "file",
+      "selection": "first",
+      "selected_ids": [
+        "test_case.py::test_param[\\x01]"
+      ],
+      "executed": [
+        "first"
+      ],
+      "manifest": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[\\x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[\\x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "audit": {
+        "expected": 1,
+        "reported": 1,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": true
+      }
+    },
+    {
+      "default_escape": true,
+      "mode": "file",
+      "selection": "second",
+      "selected_ids": [
+        "test_case.py::test_param[#x01]"
+      ],
+      "executed": [
+        "second"
+      ],
+      "manifest": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[\\x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "audit": {
+        "expected": 1,
+        "reported": 1,
+        "missing": [
+          [
+            "test_case.py",
+            "test_case",
+            "test_param[\\x01]"
+          ]
+        ],
+        "unexpected": [
+          [
+            "test_case.py",
+            "test_case",
+            "test_param[#x01]"
+          ]
+        ],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": false
+      }
+    },
+    {
+      "default_escape": true,
+      "mode": "file",
+      "selection": "both",
+      "selected_ids": [
+        "test_case.py::test_param[\\x01]",
+        "test_case.py::test_param[#x01]"
+      ],
+      "executed": [
+        "first",
+        "second"
+      ],
+      "manifest": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[\\x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[\\x01]"
+        ],
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "audit": {
+        "expected": 1,
+        "reported": 2,
+        "missing": [],
+        "unexpected": [
+          [
+            "test_case.py",
+            "test_case",
+            "test_param[#x01]"
+          ]
+        ],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": false
+      }
+    },
+    {
+      "default_escape": false,
+      "mode": "pair",
+      "selection": "first",
+      "selected_ids": [
+        "test_case.py::test_param[\u0001]"
+      ],
+      "executed": [
+        "first"
+      ],
+      "manifest": [
+        [
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "audit": {
+        "expected": 1,
+        "reported": 1,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": true
+      }
+    },
+    {
+      "default_escape": false,
+      "mode": "pair",
+      "selection": "second",
+      "selected_ids": [
+        "test_case.py::test_param[#x01]"
+      ],
+      "executed": [
+        "second"
+      ],
+      "manifest": [
+        [
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "audit": {
+        "expected": 1,
+        "reported": 1,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": true
+      }
+    },
+    {
+      "default_escape": false,
+      "mode": "pair",
+      "selection": "both",
+      "selected_ids": [
+        "test_case.py::test_param[\u0001]",
+        "test_case.py::test_param[#x01]"
+      ],
+      "executed": [
+        "first",
+        "second"
+      ],
+      "manifest": [
+        [
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case",
+          "test_param[#x01]"
+        ],
+        [
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "audit": {
+        "expected": 1,
+        "reported": 2,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [
+          [
+            "test_case",
+            "test_param[#x01]",
+            2
+          ]
+        ],
+        "nonpassing": [],
+        "ok": false
+      }
+    },
+    {
+      "default_escape": false,
+      "mode": "file",
+      "selection": "first",
+      "selected_ids": [
+        "test_case.py::test_param[\u0001]"
+      ],
+      "executed": [
+        "first"
+      ],
+      "manifest": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "audit": {
+        "expected": 1,
+        "reported": 1,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": true
+      }
+    },
+    {
+      "default_escape": false,
+      "mode": "file",
+      "selection": "second",
+      "selected_ids": [
+        "test_case.py::test_param[#x01]"
+      ],
+      "executed": [
+        "second"
+      ],
+      "manifest": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "audit": {
+        "expected": 1,
+        "reported": 1,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [],
+        "nonpassing": [],
+        "ok": true
+      }
+    },
+    {
+      "default_escape": false,
+      "mode": "file",
+      "selection": "both",
+      "selected_ids": [
+        "test_case.py::test_param[\u0001]",
+        "test_case.py::test_param[#x01]"
+      ],
+      "executed": [
+        "first",
+        "second"
+      ],
+      "manifest": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "reported_ids": [
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ],
+        [
+          "test_case.py",
+          "test_case",
+          "test_param[#x01]"
+        ]
+      ],
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "audit": {
+        "expected": 1,
+        "reported": 2,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": [
+          [
+            "test_case.py",
+            "test_case",
+            "test_param[#x01]",
+            2
+          ]
+        ],
+        "nonpassing": [],
+        "ok": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,771 @@
+{
+  "versions": {
+    "pytest": "9.0.2",
+    "pytest-xdist": "3.9.0",
+    "defusedxml": "0.7.1",
+    "execnet": "2.1.2"
+  },
+  "python": "3.12.16",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "cases": [
+    {
+      "identity": "pair",
+      "case": "serial",
+      "flags": [
+        "-n",
+        "0"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "load",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "load"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "loadscope",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "loadscope"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "loadgroup",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "loadgroup"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "worksteal",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "worksteal"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "missing",
+      "flags": [
+        "-n",
+        "2",
+        "test_alpha.py",
+        "test_beta.py::test_a"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 3,
+          "missing": [
+            [
+              "test_beta",
+              "test_b"
+            ]
+          ],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "replacement",
+      "flags": [
+        "-n",
+        "2"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [
+            [
+              "test_beta",
+              "test_b"
+            ]
+          ],
+          "unexpected": [
+            [
+              "test_beta",
+              "test_other"
+            ]
+          ],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_other": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "skip",
+      "flags": [
+        "-n",
+        "2"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [
+            [
+              "test_beta",
+              "test_b",
+              "skipped"
+            ]
+          ],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "failure",
+      "flags": [
+        "-n",
+        "2"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 1,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [
+            [
+              "test_beta",
+              "test_b",
+              "failure"
+            ]
+          ],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "each",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "each"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 8,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [
+            [
+              "test_alpha",
+              "test_a",
+              2
+            ],
+            [
+              "test_alpha",
+              "test_b",
+              2
+            ],
+            [
+              "test_beta",
+              "test_a",
+              2
+            ],
+            [
+              "test_beta",
+              "test_b",
+              2
+            ]
+          ],
+          "nonpassing": [],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 2,
+        "test_alpha.test_b": 2,
+        "test_beta.test_a": 2,
+        "test_beta.test_b": 2
+      }
+    },
+    {
+      "identity": "pair",
+      "case": "worker_crash",
+      "flags": [
+        "-n",
+        "2",
+        "--max-worker-restart",
+        "0"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 1,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [
+            [
+              "test_beta",
+              "test_b",
+              "error"
+            ]
+          ],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "serial",
+      "flags": [
+        "-n",
+        "0"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "load",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "load"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "loadscope",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "loadscope"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "loadgroup",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "loadgroup"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "worksteal",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "worksteal"
+      ],
+      "gate_exit": 0,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": true
+        },
+        "ok": true
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "missing",
+      "flags": [
+        "-n",
+        "2",
+        "test_alpha.py",
+        "test_beta.py::test_a"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 3,
+          "missing": [
+            [
+              "test_beta.py",
+              "test_beta",
+              "test_b"
+            ]
+          ],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "replacement",
+      "flags": [
+        "-n",
+        "2"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [
+            [
+              "test_beta.py",
+              "test_beta",
+              "test_b"
+            ]
+          ],
+          "unexpected": [
+            [
+              "test_beta.py",
+              "test_beta",
+              "test_other"
+            ]
+          ],
+          "duplicates": [],
+          "nonpassing": [],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_other": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "skip",
+      "flags": [
+        "-n",
+        "2"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [
+            [
+              "test_beta.py",
+              "test_beta",
+              "test_b",
+              "skipped"
+            ]
+          ],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "failure",
+      "flags": [
+        "-n",
+        "2"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 1,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [
+            [
+              "test_beta.py",
+              "test_beta",
+              "test_b",
+              "failure"
+            ]
+          ],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    },
+    {
+      "identity": "file",
+      "case": "each",
+      "flags": [
+        "-n",
+        "2",
+        "--dist",
+        "each"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 0,
+        "report": {
+          "expected": 4,
+          "reported": 8,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [
+            [
+              "test_alpha.py",
+              "test_alpha",
+              "test_a",
+              2
+            ],
+            [
+              "test_alpha.py",
+              "test_alpha",
+              "test_b",
+              2
+            ],
+            [
+              "test_beta.py",
+              "test_beta",
+              "test_a",
+              2
+            ],
+            [
+              "test_beta.py",
+              "test_beta",
+              "test_b",
+              2
+            ]
+          ],
+          "nonpassing": [],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 2,
+        "test_alpha.test_b": 2,
+        "test_beta.test_a": 2,
+        "test_beta.test_b": 2
+      }
+    },
+    {
+      "identity": "file",
+      "case": "worker_crash",
+      "flags": [
+        "-n",
+        "2",
+        "--max-worker-restart",
+        "0"
+      ],
+      "gate_exit": 1,
+      "audit": {
+        "pytest_exit_code": 1,
+        "report": {
+          "expected": 4,
+          "reported": 4,
+          "missing": [],
+          "unexpected": [],
+          "duplicates": [],
+          "nonpassing": [
+            [
+              "test_beta.py",
+              "test_beta",
+              "test_b",
+              "error"
+            ]
+          ],
+          "ok": false
+        },
+        "ok": false
+      },
+      "body_start_markers": {
+        "test_alpha.test_a": 1,
+        "test_alpha.test_b": 1,
+        "test_beta.test_a": 1,
+        "test_beta.test_b": 1
+      }
+    }
+  ]
+}

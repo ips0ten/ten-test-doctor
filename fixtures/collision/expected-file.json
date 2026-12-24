@@ -1,0 +1,4 @@
+[
+  ["test_pkg/test_case.py", "test_pkg.test_case", "test_same"],
+  ["test_pkg.test_case.py", "test_pkg.test_case", "test_same"]
+]
