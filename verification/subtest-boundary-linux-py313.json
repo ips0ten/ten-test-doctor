@@ -1,0 +1,445 @@
+{
+  "python": "3.13.5",
+  "pytest": "9.0.2",
+  "defusedxml": "0.7.1",
+  "cases": [
+    {
+      "case": "plain",
+      "identity": "pair",
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "runner_exit": 0,
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary",
+            "test_plain"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "zero",
+      "identity": "pair",
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "runner_exit": 0,
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary",
+            "test_zero"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "pass",
+      "identity": "pair",
+      "pytest_exit": 0,
+      "audit_exit": 2,
+      "runner_exit": 2,
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary",
+            "test_pass"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "fail",
+      "identity": "pair",
+      "pytest_exit": 1,
+      "audit_exit": 1,
+      "runner_exit": 1,
+      "counts": {
+        "tests": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary",
+            "test_fail"
+          ],
+          "outcome_tags": [
+            "failure",
+            "failure"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "skip",
+      "identity": "pair",
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "runner_exit": 1,
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary",
+            "test_skip"
+          ],
+          "outcome_tags": [
+            "skipped"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unit_pass",
+      "identity": "pair",
+      "pytest_exit": 0,
+      "audit_exit": 2,
+      "runner_exit": 2,
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.TestUnit",
+            "test_pass"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "unit_fail",
+      "identity": "pair",
+      "pytest_exit": 1,
+      "audit_exit": 1,
+      "runner_exit": 1,
+      "counts": {
+        "tests": 3,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.TestUnit",
+            "test_fail"
+          ],
+          "outcome_tags": [
+            "failure"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unit_skip",
+      "identity": "pair",
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "runner_exit": 1,
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.TestUnit",
+            "test_skip"
+          ],
+          "outcome_tags": [
+            "skipped"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "parameters",
+      "identity": "pair",
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "runner_exit": 0,
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary",
+            "test_parameters[two]"
+          ],
+          "outcome_tags": []
+        },
+        {
+          "identity": [
+            "test_boundary",
+            "test_parameters[four]"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "plain",
+      "identity": "file",
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "runner_exit": 0,
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary",
+            "test_plain"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "zero",
+      "identity": "file",
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "runner_exit": 0,
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary",
+            "test_zero"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "pass",
+      "identity": "file",
+      "pytest_exit": 0,
+      "audit_exit": 2,
+      "runner_exit": 2,
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary",
+            "test_pass"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "fail",
+      "identity": "file",
+      "pytest_exit": 1,
+      "audit_exit": 1,
+      "runner_exit": 1,
+      "counts": {
+        "tests": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary",
+            "test_fail"
+          ],
+          "outcome_tags": [
+            "failure",
+            "failure"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "skip",
+      "identity": "file",
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "runner_exit": 1,
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary",
+            "test_skip"
+          ],
+          "outcome_tags": [
+            "skipped"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unit_pass",
+      "identity": "file",
+      "pytest_exit": 0,
+      "audit_exit": 2,
+      "runner_exit": 2,
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary.TestUnit",
+            "test_pass"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    },
+    {
+      "case": "unit_fail",
+      "identity": "file",
+      "pytest_exit": 1,
+      "audit_exit": 1,
+      "runner_exit": 1,
+      "counts": {
+        "tests": 3,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary.TestUnit",
+            "test_fail"
+          ],
+          "outcome_tags": [
+            "failure"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unit_skip",
+      "identity": "file",
+      "pytest_exit": 0,
+      "audit_exit": 1,
+      "runner_exit": 1,
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary.TestUnit",
+            "test_skip"
+          ],
+          "outcome_tags": [
+            "skipped"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "parameters",
+      "identity": "file",
+      "pytest_exit": 0,
+      "audit_exit": 0,
+      "runner_exit": 0,
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "testcases": [
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary",
+            "test_parameters[two]"
+          ],
+          "outcome_tags": []
+        },
+        {
+          "identity": [
+            "test_boundary.py",
+            "test_boundary",
+            "test_parameters[four]"
+          ],
+          "outcome_tags": []
+        }
+      ]
+    }
+  ]
+}
