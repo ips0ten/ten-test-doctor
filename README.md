@@ -77,7 +77,7 @@ The wrapper's exit status is separate from `pytest_exit_code` in the JSON result
 - Supports a narrow subset of pytest JUnit XML with `testsuite` or `testsuites` roots, a maximum of 64 reports and 2 MiB per input file. DTDs and external entities are rejected. Other reporters may emit unsupported metadata.
 - [GitHub Actions run 49817576490](https://github.com/ips0ten/ten-test-doctor/actions/runs/49817576490) passed all six jobs at commit `048eecc`: Ubuntu, macOS, and Windows on Python 3.11 and 3.13, including the unit suite, wheel build, installed-wheel smoke, and UTF-8 wire checks. The earlier run below is historical.
 - [GitHub Actions run 49528408559](https://github.com/ips0ten/ten-test-doctor/actions/runs/49528408559) tested commit `bae6014`: all four Ubuntu and macOS jobs passed unit, wheel, and wire checks on Python 3.11 and 3.13. Both Windows jobs failed during the unit suite and skipped wheel and wire checks. This result applies to that commit only.
-- Distributed pytest-xdist, malicious process, high-load timing, and long-run performance have not been verified.
+- A limited [pytest-xdist integration probe](verification/README.md) verified 44 synthetic local runs on Linux with pytest 9.0.2 and xdist 3.9.0. Remote workers, other operating systems, worker restarts, malicious processes, high-load timing, and long-run performance remain unverified.
 - The code is AI-assisted and currently awaits independent copyright/security review and any required Ten dot approval. Apache or other third-party source code was not intentionally copied into this candidate.
 
 ## License
