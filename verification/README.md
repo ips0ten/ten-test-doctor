@@ -50,6 +50,17 @@ The normalized receipts retain the exact arguments, audit diagnostics and
 fixture counts, not raw XML or process stderr. They are developer evidence,
 not secure attestation.
 
+## Native CI coverage
+
+A separate [integration workflow](../.github/workflows/xdist-receipt.yml)
+runs this same script, with assertions enabled, on the exact head of
+pull requests from this repository using CPython 3.13.5 and pinned
+dependencies. The matrix requests Ubuntu 24.04, Windows Server 2022 and
+the current macOS hosted runner. Each job prints its receipt to the
+Actions log on success; failures fail the job without suppressing output.
+The matrix is newly added; its configuration is not evidence of successful
+runs. Check the individual Actions jobs for the native results.
+
 Official xdist documentation: [distribution modes](https://pytest-xdist.readthedocs.io/en/stable/distribution.html)
 and [worker crashes](https://pytest-xdist.readthedocs.io/en/stable/crash.html).
 

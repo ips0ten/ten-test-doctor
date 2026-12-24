@@ -6,3 +6,4 @@ pluggy==1.7.0
 Pygments==2.21.1
 pytest==9.0.2
 pytest-xdist==3.9.0
+colorama==0.4.6; sys_platform == "win32"
