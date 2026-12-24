@@ -58,13 +58,20 @@ pull requests from this repository using CPython 3.13.5 and pinned
 dependencies. The matrix requests Ubuntu 24.04, Windows Server 2022 and
 the current macOS hosted runner. Each job prints its receipt to the
 Actions log on success; failures fail the job without suppressing output.
-The matrix is newly added; its configuration is not evidence of successful
-runs. Check the individual Actions jobs for the native results.
+On 24 December 2026, [Actions run 51574742382](https://github.com/ips0ten/ten-test-doctor/actions/runs/51574742382) completed all three hosted jobs at exact head `dae3fc5407f0b04f4da717eb624b99a02516a9da`. The Ubuntu and Windows results are the original successful executions (carried forward after the retry), and the macOS job succeeded on attempt 2. Each log records CPython 3.13.5, pytest 9.0.2, pytest-xdist 3.9.0, defusedxml 0.7.1 and execnet 2.1.2.
+
+| Hosted platform / job log | Valid accepted | Invalid rejected | Retained normalized receipt |
+| --- | ---: | ---: | --- |
+| [Ubuntu 24.04 x86-64](https://github.com/ips0ten/ten-test-doctor/actions/runs/51574742382/job/159401834523) | 10/10 | 12/12 | [Identical local receipt](xdist-linux-py313.json) |
+| [Windows Server 2022 AMD64](https://github.com/ips0ten/ten-test-doctor/actions/runs/51574742382/job/159401834600) | 10/10 | 12/12 | [JSON](xdist-hosted-windows-amd64-py313.json) |
+| [macOS arm64](https://github.com/ips0ten/ten-test-doctor/actions/runs/51574742382/job/159564724246) | 10/10 | 12/12 | [JSON](xdist-hosted-macos-arm64-py313.json) |
+
+The 66 hosted invocations (22 per platform) are distinct from the 44 earlier local invocations. Each case's wrapper exit, audit outcome and pytest exit matched the expected result in both identity modes. The complete case arrays match exactly after JSON parsing; the hosted Windows and macOS receipts are normalized JSON extracted from the referenced job logs, not additional executions or cryptographic attestations. The normalized Ubuntu hosted receipt is byte-for-byte identical to the retained local Linux Python 3.13 receipt, so that file is linked instead of adding a duplicate. These receipts do not establish macOS core/wheel coverage or reproduce the separate JUnit identity study.
 
 Official xdist documentation: [distribution modes](https://pytest-xdist.readthedocs.io/en/stable/distribution.html)
 and [worker crashes](https://pytest-xdist.readthedocs.io/en/stable/crash.html).
 
-Not verified: Windows or macOS xdist, remote workers, worker restart
+Not verified: macOS Intel or other platform configurations, remote workers, worker restart
 behavior, retries, other plugins/versions, large suites or whole-process-tree
 containment. This is a closed manifest contract: intentionally running
 every test on every worker in each mode is correctly rejected by this
